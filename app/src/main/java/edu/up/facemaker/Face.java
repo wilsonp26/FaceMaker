@@ -1,3 +1,8 @@
+/**
+ * @author Paloma Wilson
+ */
+
+
 package edu.up.facemaker;
 
 import android.graphics.Canvas;
