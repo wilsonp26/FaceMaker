@@ -10,8 +10,8 @@
         android:layout_weight="1"
         android:orientation="horizontal">
 
-        <SurfaceView
-            android:id="@+id/surfaceView2"
+        <edu.up.facemaker.Face
+            android:id="@+id/surfaceview2"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_margin="30dp"
@@ -35,7 +35,7 @@
                     android:text="Red" />
 
                 <SeekBar
-                    android:id="@+id/seekBar4"
+                    android:id="@+id/redSeek"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="5dp"
@@ -48,7 +48,7 @@
                     android:text="Blue" />
 
                 <SeekBar
-                    android:id="@+id/seekBar3"
+                    android:id="@+id/blueSeek"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="5dp"
@@ -61,7 +61,7 @@
                     android:text="Green" />
 
                 <SeekBar
-                    android:id="@+id/seekBar2"
+                    android:id="@+id/greenSeek"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="5dp"
@@ -93,33 +93,33 @@
             </LinearLayout>
 
             <Button
-                android:id="@+id/button"
+                android:id="@+id/randface"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="5dp"
                 android:text="Random Face" />
 
             <RadioGroup
+                android:id="@+id/radioGroup"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-
                 >
 
                 <RadioButton
-                    android:id="@+id/radioButton"
+                    android:id="@+id/eyes"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:checked="true"
                     android:text="Eyes" />
 
                 <RadioButton
-                    android:id="@+id/radioButton2"
+                    android:id="@+id/hair"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Hair" />
 
                 <RadioButton
-                    android:id="@+id/radioButton3"
+                    android:id="@+id/skin"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Skin" />

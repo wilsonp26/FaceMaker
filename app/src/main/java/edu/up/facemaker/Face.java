@@ -5,12 +5,18 @@
 
 package edu.up.facemaker;
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.util.AttributeSet;
+import android.view.SurfaceView;
+import android.widget.ProgressBar;
+import android.widget.SeekBar;
 
 import java.util.Random;
 
-public class Face {
+public class Face extends SurfaceView {
 
     //create variables for attributes
     public int skinColor;
@@ -18,7 +24,44 @@ public class Face {
     public int hairColor;
     public int hairStyle;
 
+    //hair style variables
 
+    public int bald;
+    public int buzzCut;
+    public int mohawk;
+    public int longStraight;
+
+    public int randColor;
+
+
+    public Paint skinPaint = new Paint();
+    public Paint eyePaint = new Paint();
+    public Paint hairPaint = new Paint();
+
+    //other variables
+
+    public boolean randFace;
+
+
+    public Face(Context context, AttributeSet attrs){
+        super(context, attrs);
+        setWillNotDraw(false);
+
+        skinColor = 0xFFFF0000;
+        eyeColor = 0xFF00FF00;
+        hairColor = 0xFF0000FF;
+
+        randFace = false;
+
+        bald = 0;
+        buzzCut = 1;
+        mohawk = 2;
+        longStraight = 3;
+
+        setBackgroundColor(Color.WHITE);
+        randomize();
+
+    }
 
     /**
     External Citation
@@ -31,26 +74,62 @@ public class Face {
         Solution: used the example code from the first link
     */
 
-    //assign a random argb value to each color variable
-    //assign random value 1-3 (a number for each hair style) to hairStyle
-    public void randomize(){
+
+    //draw head
+    public void drawHead(Canvas canvas){
+        canvas.drawCircle(800,600,400, skinPaint);
+    }
+
+    public void drawEyes(Canvas canvas){
+        canvas.drawCircle(600, 600, 100, eyePaint);
+        canvas.drawCircle(1000, 600, 100, eyePaint);
+    }
+
+    public void drawHair(Canvas canvas){
+        if(hairStyle == 0){
+
+        }
+        if(hairStyle == 1){
+            canvas.drawCircle(800, 500, 400, hairPaint);
+        }
+        else if(hairStyle == 2){
+            canvas.drawRect(650, 120, 950, 600, hairPaint);
+        }
+        else if(hairStyle == 3){
+            canvas.drawCircle(800, 550, 420, hairPaint);
+            canvas.drawRect(350, 450, 450, 1300, hairPaint);
+            canvas.drawRect(1150, 450, 1250, 1300, hairPaint);
+        }
+
+    }
+    public int randColor() {
         Random rnd = new Random();
-        skinColor = Color.argb(255, rnd.nextInt(256),
+        randColor = Color.argb(255, rnd.nextInt(256),
                 rnd.nextInt(256), rnd.nextInt(256));
-        eyeColor = Color.argb(255, rnd.nextInt(256),
-                rnd.nextInt(256), rnd.nextInt(256));
-        hairColor = Color.argb(255, rnd.nextInt(256),
-                rnd.nextInt(256), rnd.nextInt(256));
+        return randColor;
+    }
+
+    public void randomize(){
+        skinColor = randColor();
+        skinPaint.setColor(skinColor);
+
+        hairColor = randColor();
+        hairPaint.setColor(hairColor);
+
+        eyeColor = randColor();
+        eyePaint.setColor(eyeColor);
+
+        Random rnd = new Random();
         hairStyle = rnd.nextInt(4);
-    }
-
-    //create Face object
-    public void drawFace(Canvas canvas){
 
     }
+
+
     //draw Face object on a canvas
     public void onDraw(Canvas canvas){
-        drawFace(canvas);
+        drawHair(canvas);
+        drawHead(canvas);
+        drawEyes(canvas);
     }
 
 }
