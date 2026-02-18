@@ -1,7 +1,3 @@
-/**
- * @author Paloma Wilson
- */
-
 package edu.up.facemaker;
 
 import android.annotation.SuppressLint;
@@ -18,6 +14,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+/**
+ * @author Paloma Wilson
+ * class initializes and links controller to controls on GUI
+ */
 public class MainActivity extends AppCompatActivity {
 
     //create array for spinner values
@@ -33,15 +33,20 @@ public class MainActivity extends AppCompatActivity {
 
 
         //register radio buttons
-        //todo: include external citation
         RadioGroup features = findViewById(R.id.radioGroup);
         features.setOnCheckedChangeListener(myCtrl);
+        /**
+         * External Citation
+         * Date: 12 Feb 2026
+         * Problem: Didn't know how to set a radio button to be selected on app start-up
+         * Source: https://stackoverflow.com/questions/9175635/how-to-set-radio-button-checked-as-default-in-radiogroup
+         * Solution: copied code from first response
+         */
         //set eyes as default
         features.check(R.id.eyes);
 
 
         //register controller as spinner listener
-
         Spinner stylesSpinner = findViewById(R.id.hairStyle);
         stylesSpinner.setOnItemSelectedListener(myCtrl);
 

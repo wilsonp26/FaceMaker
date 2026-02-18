@@ -1,8 +1,3 @@
-/**
- * @author Paloma Wilson
- */
-
-
 package edu.up.facemaker;
 
 import android.content.Context;
@@ -16,6 +11,11 @@ import android.widget.SeekBar;
 
 import java.util.Random;
 
+/**
+ * @author Paloma Wilson
+ * contains methods and variables for drawing a face
+ */
+
 public class Face extends SurfaceView {
 
     //create variables for attributes
@@ -24,8 +24,7 @@ public class Face extends SurfaceView {
     public int hairColor;
     public int hairStyle;
 
-    //hair style variables
-
+    //create variables for hair styles
     public int bald;
     public int buzzCut;
     public int mohawk;
@@ -33,25 +32,15 @@ public class Face extends SurfaceView {
 
     public int randColor;
 
-
+    //create paints for each feature
     public Paint skinPaint = new Paint();
     public Paint eyePaint = new Paint();
     public Paint hairPaint = new Paint();
-
-    //other variables
-
-    public boolean randFace;
 
 
     public Face(Context context, AttributeSet attrs){
         super(context, attrs);
         setWillNotDraw(false);
-
-        skinColor = 0xFFFF0000;
-        eyeColor = 0xFF00FF00;
-        hairColor = 0xFF0000FF;
-
-        randFace = false;
 
         bald = 0;
         buzzCut = 1;
@@ -60,20 +49,7 @@ public class Face extends SurfaceView {
 
         setBackgroundColor(Color.WHITE);
         randomize();
-
     }
-
-    /**
-    External Citation
-        Date: 3 Feb 2026
-        Problem: didn't know how to randomly generate numbers in android studio,
-            then had to look up what "argb" meant
-        resources:
-     https://stackoverflow.com/questions/5280367/android-generate-random-color-on-click
-     https://developer.android.com/reference/android/graphics/Color
-        Solution: used the example code from the first link
-    */
-
 
     //draw head
     public void drawHead(Canvas canvas){
@@ -85,10 +61,9 @@ public class Face extends SurfaceView {
         canvas.drawCircle(1000, 600, 100, eyePaint);
     }
 
+    //draws each style according to value of hairStyle
+    //bald option draws nothing and therefore needs no code
     public void drawHair(Canvas canvas){
-        if(hairStyle == 0){
-
-        }
         if(hairStyle == 1){
             canvas.drawCircle(800, 500, 400, hairPaint);
         }
@@ -100,8 +75,21 @@ public class Face extends SurfaceView {
             canvas.drawRect(350, 450, 450, 1300, hairPaint);
             canvas.drawRect(1150, 450, 1250, 1300, hairPaint);
         }
-
     }
+
+
+    /**
+     External Citation
+     Date: 3 Feb 2026
+     Problem: didn't know how to randomly generate numbers in android studio,
+     then had to look up what "argb" meant
+     resources:
+     https://stackoverflow.com/questions/5280367/android-generate-random-color-on-click
+     https://developer.android.com/reference/android/graphics/Color
+     Solution: used the example code from the first link
+     */
+    //helper method for randomize
+    //generates and returns a random color
     public int randColor() {
         Random rnd = new Random();
         randColor = Color.argb(255, rnd.nextInt(256),
@@ -109,6 +97,8 @@ public class Face extends SurfaceView {
         return randColor;
     }
 
+    //assigns random colors to each feature
+    //chooses a random hairstyle
     public void randomize(){
         skinColor = randColor();
         skinPaint.setColor(skinColor);
@@ -121,11 +111,10 @@ public class Face extends SurfaceView {
 
         Random rnd = new Random();
         hairStyle = rnd.nextInt(4);
-
     }
 
 
-    //draw Face object on a canvas
+    //draws a Face on the canvas
     public void onDraw(Canvas canvas){
         drawHair(canvas);
         drawHead(canvas);
